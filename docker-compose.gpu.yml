@@ -1,0 +1,26 @@
+# Container có GPU NVIDIA cho MoE Async Lab. Cài đặt máy trước theo GPU.md.
+#
+#   docker compose -f docker-compose.gpu.yml build                                     # lần đầu tải vài GB
+#   docker compose -f docker-compose.gpu.yml run --rm gpu                              # kiểm tra GPU
+#   docker compose -f docker-compose.gpu.yml run --rm gpu python offload_prefetch.py   # chạy thí nghiệm
+#
+# Bản CUDA lấy từ TORCH_CUDA trong file .env (cu132 hoặc cu126).
+name: moe-async-lab-gpu
+
+services:
+  gpu:
+    build:
+      context: .
+      dockerfile: Dockerfile.gpu
+      args:
+        TORCH_CUDA: ${TORCH_CUDA:-cu132}
+    image: moe-async-lab-gpu:${TORCH_CUDA:-cu132}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all          # dùng mọi GPU của máy
+              capabilities: [gpu]
+    volumes:
+      - ./results:/app/results

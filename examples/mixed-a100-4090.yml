@@ -1,0 +1,33 @@
+# Máy Linux có một A100 80GB (hỗ trợ MIG) và một RTX 4090 (không có MIG).
+# Chạy thử không cần phần cứng:
+#   python -m gpuctl --simulate a100-80gb,rtx4090 up -f examples/mixed-a100-4090.yml --enable-mig --yes
+name: mixed
+
+services:
+  train:                     # cần cách ly cứng: nhận một instance MIG riêng
+    image: moe-async-lab-gpu:cu132
+    command: python gpu_burn.py --seconds 120
+    cpus: 8                  # CPU vẫn giới hạn như Docker thường
+    mem_limit: 32g
+    gpu: {sm: 40%, memory: 30GiB, isolation: hard}
+
+  infer-big:                 # chia mềm bằng MPS: tối đa 60% SM, 12 GiB VRAM
+    image: moe-async-lab-gpu:cu132
+    command: python gpu_burn.py --seconds 120 --probe-memory
+    gpu: {sm: 60%, memory: 12GiB, isolation: soft}
+
+  infer-small:               # tối đa 30% SM, 8 GiB VRAM
+    image: moe-async-lab-gpu:cu132
+    command: python gpu_burn.py --seconds 120 --probe-memory
+    gpu: {sm: 30%, memory: 8GiB, isolation: soft}
+
+  notebook:                  # không trần nào, dùng chung theo lát thời gian
+    image: moe-async-lab-gpu:cu132
+    command: sleep infinity
+    gpu: {isolation: none}
+
+  monitor:                   # không dùng GPU, chỉ giới hạn CPU
+    image: moe-async-lab-gpu:cu132
+    command: sleep infinity
+    cpus: 0.5
+    mem_limit: 512m

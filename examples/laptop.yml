@@ -1,0 +1,16 @@
+# Laptop một GPU GeForce chạy Windows + WSL2: không có MIG, không có MPS.
+# gpuctl vẫn chạy được nhưng chỉ chia thời gian; trần SM/VRAM chỉ là gợi ý cho ứng dụng
+# (gpu_burn.py tự giới hạn bộ cấp phát của PyTorch theo GPUCTL_MEMORY_MIB).
+# Một dịch vụ isolation: hard ở đây sẽ giữ trọn GPU, các dịch vụ khác hết chỗ.
+#   python -m gpuctl --simulate laptop-wsl plan -f examples/laptop.yml
+name: laptop
+
+services:
+  train:
+    image: moe-async-lab-gpu:cu132
+    command: python gpu_burn.py --seconds 60 --probe-memory
+    gpu: {sm: 60%, memory: 5GiB, isolation: soft}
+  infer:
+    image: moe-async-lab-gpu:cu132
+    command: python gpu_burn.py --seconds 60 --probe-memory
+    gpu: {sm: 30%, memory: 2GiB, isolation: soft}

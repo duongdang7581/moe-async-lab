@@ -1,0 +1,48 @@
+# Cụm thử nghiệm MoE bất đồng bộ: 4 container expert node + 1 container router,
+# nối với nhau qua mạng Docker riêng "moe-net".
+#
+#   docker compose build
+#   docker compose run --rm router                                   # đo expert parallel
+#   docker compose run --rm router python offload_prefetch.py        # đo offload + nạp trước
+#   docker compose down
+
+x-node: &node
+  image: ${MOE_IMAGE:-moe-async-lab:latest}
+  build: .
+  environment:
+    OPENBLAS_NUM_THREADS: "1"   # mỗi node 1 luồng BLAS, tránh tranh CPU
+    OMP_NUM_THREADS: "1"
+    PYTHONUNBUFFERED: "1"
+  networks: [moe-net]
+
+services:
+  expert0:
+    <<: *node
+    hostname: expert0
+    command: python expert_node.py --port 9000
+  expert1:
+    <<: *node
+    hostname: expert1
+    command: python expert_node.py --port 9000
+  expert2:
+    <<: *node
+    hostname: expert2
+    command: python expert_node.py --port 9000
+  expert3:
+    <<: *node
+    hostname: expert3
+    command: python expert_node.py --port 9000
+
+  router:
+    <<: *node
+    hostname: router
+    depends_on: [expert0, expert1, expert2, expert3]
+    volumes:
+      - ./results:/app/results
+    command: >
+      python router.py
+      --nodes expert0:9000,expert1:9000,expert2:9000,expert3:9000
+      --latency-ms 1,5,20 --bandwidth-mbps 100,1000,10000
+
+networks:
+  moe-net: {}

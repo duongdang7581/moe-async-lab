@@ -1,0 +1,95 @@
+{
+  "config": {
+    "d_model": 512,
+    "d_ff": 1024,
+    "n_experts": 16,
+    "top_k": 2,
+    "n_layers": 8,
+    "seed": 0
+  },
+  "attn_ms": 3.0,
+  "pcie_gbs": 2.0,
+  "steps": 20,
+  "results": [
+    {
+      "mode": "sync",
+      "ms_per_step": 71.54,
+      "loaded_mb_per_step": 67.1,
+      "wasted_mb_per_step": 0.0,
+      "hit_rate": null,
+      "max_abs_err": 0.0,
+      "batch": 1,
+      "speedup_vs_sync": 1.0
+    },
+    {
+      "mode": "async",
+      "ms_per_step": 69.24,
+      "loaded_mb_per_step": 67.1,
+      "wasted_mb_per_step": 0.0,
+      "hit_rate": null,
+      "max_abs_err": 0.0,
+      "batch": 1,
+      "speedup_vs_sync": 1.03
+    },
+    {
+      "mode": "prefetch",
+      "ms_per_step": 46.52,
+      "loaded_mb_per_step": 74.4,
+      "wasted_mb_per_step": 7.3,
+      "hit_rate": 0.875,
+      "max_abs_err": 0.0,
+      "batch": 1,
+      "speedup_vs_sync": 1.54
+    },
+    {
+      "mode": "prefetch+1",
+      "ms_per_step": 53.71,
+      "loaded_mb_per_step": 99.4,
+      "wasted_mb_per_step": 32.3,
+      "hit_rate": 0.95,
+      "max_abs_err": 0.0,
+      "batch": 1,
+      "speedup_vs_sync": 1.33
+    },
+    {
+      "mode": "sync",
+      "ms_per_step": 183.98,
+      "loaded_mb_per_step": 223.8,
+      "wasted_mb_per_step": 0.0,
+      "hit_rate": null,
+      "max_abs_err": 0.0,
+      "batch": 4,
+      "speedup_vs_sync": 1.0
+    },
+    {
+      "mode": "async",
+      "ms_per_step": 155.7,
+      "loaded_mb_per_step": 223.8,
+      "wasted_mb_per_step": 0.0,
+      "hit_rate": null,
+      "max_abs_err": 0.0,
+      "batch": 4,
+      "speedup_vs_sync": 1.18
+    },
+    {
+      "mode": "prefetch",
+      "ms_per_step": 128.9,
+      "loaded_mb_per_step": 247.0,
+      "wasted_mb_per_step": 23.3,
+      "hit_rate": 0.873,
+      "max_abs_err": 0.0,
+      "batch": 4,
+      "speedup_vs_sync": 1.43
+    },
+    {
+      "mode": "prefetch+1",
+      "ms_per_step": 153.27,
+      "loaded_mb_per_step": 296.3,
+      "wasted_mb_per_step": 72.6,
+      "hit_rate": 0.966,
+      "max_abs_err": 0.0,
+      "batch": 4,
+      "speedup_vs_sync": 1.2
+    }
+  ]
+}

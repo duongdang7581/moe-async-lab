@@ -1,0 +1,15 @@
+# Chỉ dùng trong máy ảo không kéo được image từ Docker Hub:
+# mượn Python của máy chủ (mount /usr chỉ đọc) và mount mã nguồn vào /app.
+#   MOE_IMAGE=moe-local-base docker compose -f docker-compose.yml -f compose.sandbox.yml up -d --no-build expert0 expert1 expert2 expert3
+#   MOE_IMAGE=moe-local-base docker compose -f docker-compose.yml -f compose.sandbox.yml run --rm router
+x-sandbox: &sandbox
+  volumes:
+    - /usr:/usr:ro
+    - ./:/app
+
+services:
+  expert0: *sandbox
+  expert1: *sandbox
+  expert2: *sandbox
+  expert3: *sandbox
+  router: *sandbox

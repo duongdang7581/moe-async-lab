@@ -1,0 +1,299 @@
+{
+  "config": {
+    "d_model": 256,
+    "d_ff": 512,
+    "n_experts": 8,
+    "top_k": 2,
+    "n_layers": 4,
+    "seed": 0
+  },
+  "tokens": 1024,
+  "micro": 4,
+  "local_ms": 71.96,
+  "nodes": [
+    {
+      "ok": true,
+      "host": "expert0",
+      "experts": [
+        0,
+        4
+      ],
+      "req": 0
+    },
+    {
+      "ok": true,
+      "host": "expert1",
+      "experts": [
+        1,
+        5
+      ],
+      "req": 0
+    },
+    {
+      "ok": true,
+      "host": "expert2",
+      "experts": [
+        2,
+        6
+      ],
+      "req": 0
+    },
+    {
+      "ok": true,
+      "host": "expert3",
+      "experts": [
+        3,
+        7
+      ],
+      "req": 0
+    }
+  ],
+  "results": [
+    {
+      "latency_ms": 1.0,
+      "bandwidth_mbps": 100.0,
+      "mode": "sync",
+      "time_ms": 1562.66,
+      "speedup_vs_sync": 1.0,
+      "max_abs_err": 0.0
+    },
+    {
+      "latency_ms": 1.0,
+      "bandwidth_mbps": 100.0,
+      "mode": "async",
+      "time_ms": 343.88,
+      "speedup_vs_sync": 4.54,
+      "max_abs_err": 0.0
+    },
+    {
+      "latency_ms": 1.0,
+      "bandwidth_mbps": 100.0,
+      "mode": "pipeline",
+      "time_ms": 188.16,
+      "speedup_vs_sync": 8.31,
+      "max_abs_err": 1.430511474609375e-06
+    },
+    {
+      "latency_ms": 5.0,
+      "bandwidth_mbps": 100.0,
+      "mode": "sync",
+      "time_ms": 1832.85,
+      "speedup_vs_sync": 1.0,
+      "max_abs_err": 0.0
+    },
+    {
+      "latency_ms": 5.0,
+      "bandwidth_mbps": 100.0,
+      "mode": "async",
+      "time_ms": 373.2,
+      "speedup_vs_sync": 4.91,
+      "max_abs_err": 0.0
+    },
+    {
+      "latency_ms": 5.0,
+      "bandwidth_mbps": 100.0,
+      "mode": "pipeline",
+      "time_ms": 199.73,
+      "speedup_vs_sync": 9.18,
+      "max_abs_err": 1.430511474609375e-06
+    },
+    {
+      "latency_ms": 20.0,
+      "bandwidth_mbps": 100.0,
+      "mode": "sync",
+      "time_ms": 2781.01,
+      "speedup_vs_sync": 1.0,
+      "max_abs_err": 0.0
+    },
+    {
+      "latency_ms": 20.0,
+      "bandwidth_mbps": 100.0,
+      "mode": "async",
+      "time_ms": 494.48,
+      "speedup_vs_sync": 5.62,
+      "max_abs_err": 0.0
+    },
+    {
+      "latency_ms": 20.0,
+      "bandwidth_mbps": 100.0,
+      "mode": "pipeline",
+      "time_ms": 294.01,
+      "speedup_vs_sync": 9.46,
+      "max_abs_err": 1.430511474609375e-06
+    },
+    {
+      "latency_ms": 1.0,
+      "bandwidth_mbps": 1000.0,
+      "mode": "sync",
+      "time_ms": 331.92,
+      "speedup_vs_sync": 1.0,
+      "max_abs_err": 0.0
+    },
+    {
+      "latency_ms": 1.0,
+      "bandwidth_mbps": 1000.0,
+      "mode": "async",
+      "time_ms": 101.25,
+      "speedup_vs_sync": 3.28,
+      "max_abs_err": 0.0
+    },
+    {
+      "latency_ms": 1.0,
+      "bandwidth_mbps": 1000.0,
+      "mode": "pipeline",
+      "time_ms": 82.82,
+      "speedup_vs_sync": 4.01,
+      "max_abs_err": 1.430511474609375e-06
+    },
+    {
+      "latency_ms": 5.0,
+      "bandwidth_mbps": 1000.0,
+      "mode": "sync",
+      "time_ms": 612.75,
+      "speedup_vs_sync": 1.0,
+      "max_abs_err": 0.0
+    },
+    {
+      "latency_ms": 5.0,
+      "bandwidth_mbps": 1000.0,
+      "mode": "async",
+      "time_ms": 142.0,
+      "speedup_vs_sync": 4.32,
+      "max_abs_err": 0.0
+    },
+    {
+      "latency_ms": 5.0,
+      "bandwidth_mbps": 1000.0,
+      "mode": "pipeline",
+      "time_ms": 115.79,
+      "speedup_vs_sync": 5.29,
+      "max_abs_err": 1.430511474609375e-06
+    },
+    {
+      "latency_ms": 20.0,
+      "bandwidth_mbps": 1000.0,
+      "mode": "sync",
+      "time_ms": 1581.55,
+      "speedup_vs_sync": 1.0,
+      "max_abs_err": 0.0
+    },
+    {
+      "latency_ms": 20.0,
+      "bandwidth_mbps": 1000.0,
+      "mode": "async",
+      "time_ms": 256.23,
+      "speedup_vs_sync": 6.17,
+      "max_abs_err": 0.0
+    },
+    {
+      "latency_ms": 20.0,
+      "bandwidth_mbps": 1000.0,
+      "mode": "pipeline",
+      "time_ms": 230.68,
+      "speedup_vs_sync": 6.86,
+      "max_abs_err": 1.430511474609375e-06
+    },
+    {
+      "latency_ms": 1.0,
+      "bandwidth_mbps": 10000.0,
+      "mode": "sync",
+      "time_ms": 200.19,
+      "speedup_vs_sync": 1.0,
+      "max_abs_err": 0.0
+    },
+    {
+      "latency_ms": 1.0,
+      "bandwidth_mbps": 10000.0,
+      "mode": "async",
+      "time_ms": 80.13,
+      "speedup_vs_sync": 2.5,
+      "max_abs_err": 0.0
+    },
+    {
+      "latency_ms": 1.0,
+      "bandwidth_mbps": 10000.0,
+      "mode": "pipeline",
+      "time_ms": 90.39,
+      "speedup_vs_sync": 2.21,
+      "max_abs_err": 1.430511474609375e-06
+    },
+    {
+      "latency_ms": 5.0,
+      "bandwidth_mbps": 10000.0,
+      "mode": "sync",
+      "time_ms": 449.61,
+      "speedup_vs_sync": 1.0,
+      "max_abs_err": 0.0
+    },
+    {
+      "latency_ms": 5.0,
+      "bandwidth_mbps": 10000.0,
+      "mode": "async",
+      "time_ms": 102.59,
+      "speedup_vs_sync": 4.38,
+      "max_abs_err": 0.0
+    },
+    {
+      "latency_ms": 5.0,
+      "bandwidth_mbps": 10000.0,
+      "mode": "pipeline",
+      "time_ms": 96.53,
+      "speedup_vs_sync": 4.66,
+      "max_abs_err": 1.430511474609375e-06
+    },
+    {
+      "latency_ms": 20.0,
+      "bandwidth_mbps": 10000.0,
+      "mode": "sync",
+      "time_ms": 1457.31,
+      "speedup_vs_sync": 1.0,
+      "max_abs_err": 0.0
+    },
+    {
+      "latency_ms": 20.0,
+      "bandwidth_mbps": 10000.0,
+      "mode": "async",
+      "time_ms": 236.75,
+      "speedup_vs_sync": 6.16,
+      "max_abs_err": 0.0
+    },
+    {
+      "latency_ms": 20.0,
+      "bandwidth_mbps": 10000.0,
+      "mode": "pipeline",
+      "time_ms": 232.67,
+      "speedup_vs_sync": 6.26,
+      "max_abs_err": 1.430511474609375e-06
+    }
+  ],
+  "last_node_stats": [
+    {
+      "host": "expert0",
+      "compute_s": 1.1540615090007122,
+      "requests": 288,
+      "link_busy_s": 0.05904138239999999,
+      "req": 2602
+    },
+    {
+      "host": "expert1",
+      "compute_s": 1.1633085370006029,
+      "requests": 288,
+      "link_busy_s": 0.06184304640000026,
+      "req": 2602
+    },
+    {
+      "host": "expert2",
+      "compute_s": 1.1599471289998746,
+      "requests": 288,
+      "link_busy_s": 0.06184304639999972,
+      "req": 2602
+    },
+    {
+      "host": "expert3",
+      "compute_s": 1.155882327999393,
+      "requests": 288,
+      "link_busy_s": 0.05886443519999995,
+      "req": 2602
+    }
+  ]
+}

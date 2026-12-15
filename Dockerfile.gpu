@@ -1,0 +1,23 @@
+# Container chạy MoE Async Lab trên GPU NVIDIA.
+# Driver NVIDIA nằm ở máy thật. Khi container chạy kèm GPU, Docker Desktop (Windows)
+# hoặc NVIDIA Container Toolkit (Linux) sẽ gắn driver vào container.
+#
+# Chọn bản CUDA của PyTorch bằng TORCH_CUDA (sửa trong file .env):
+#   cu132 (mặc định): GPU Turing trở lên (GTX 16xx, RTX 20xx đến 50xx), driver >= 580
+#   cu126           : GPU Maxwell/Pascal/Volta (GTX 9xx, GTX 10xx, Titan V), driver >= 525
+FROM python:3.12-slim
+
+ARG TORCH_VERSION=2.14.1
+ARG TORCH_CUDA=cu132
+RUN pip install --no-cache-dir "torch==${TORCH_VERSION}" \
+        --index-url "https://download.pytorch.org/whl/${TORCH_CUDA}" \
+ && pip install --no-cache-dir numpy
+
+ENV NVIDIA_VISIBLE_DEVICES=all \
+    NVIDIA_DRIVER_CAPABILITIES=compute,utility \
+    PYTHONUNBUFFERED=1 \
+    TORCH_CUDA=${TORCH_CUDA}
+
+WORKDIR /app
+COPY *.py ./
+CMD ["python", "gpu_check.py"]
