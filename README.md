@@ -20,6 +20,7 @@ nhanh hơn mà sai kết quả là bị phát hiện ngay.
 | `Dockerfile.gpu`, `docker-compose.gpu.yml`, `.env` | Container có GPU NVIDIA (PyTorch + CUDA), hướng dẫn trong **`GPU.md`** |
 | `gpu_check.py` | Kiểm tra GPU từ trong container: tốc độ, băng thông, chép và tính cùng lúc, MoE trên GPU |
 | `gpuctl/` | Công cụ chia GPU cho container như Docker chia CPU, dùng MIG và MPS; hướng dẫn trong **`GPUCTL.md`** |
+| `cpp/gpuctl/` | Cùng công cụ `gpuctl` viết lại bằng C++17, một file chạy duy nhất; hướng dẫn trong **`cpp/gpuctl/README.md`** |
 | `examples/`, `gpu_burn.py`, `tests/` | File khai báo mẫu cho `gpuctl`, script tải GPU để kiểm chứng giới hạn, và kiểm thử |
 | `results/` | Kết quả JSON của lần chạy mẫu bên dưới |
 

@@ -1,0 +1,1 @@
+services: {a: {image: x, environment: 5}}

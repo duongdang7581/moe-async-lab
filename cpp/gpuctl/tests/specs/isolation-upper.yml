@@ -1,0 +1,1 @@
+services: {a: {image: x, gpu: {isolation: SOFT, sm: 20%}}}

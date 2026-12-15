@@ -5,6 +5,10 @@ nguyên chiếc. `gpuctl` thêm khối `gpu:` vào file khai báo kiểu docker-
 cần bao nhiêu phần SM, bao nhiêu VRAM và mức cách ly. `gpuctl` tự chọn MIG, MPS hay chia thời gian tùy
 GPU hỗ trợ gì, rồi dựng và dọn mọi thứ giống `docker compose up` và `down`.
 
+Có hai bản cùng cách dùng và cùng đầu ra: bản Python (`python -m gpuctl`) và bản C++17 trong
+[`cpp/gpuctl/`](cpp/gpuctl/README.md), build ra một file chạy duy nhất. Các lệnh bên dưới viết cho bản
+Python; với bản C++ chỉ cần thay `python -m gpuctl` bằng `./cpp/gpuctl/build/gpuctl`.
+
 ## Tương ứng với Docker CPU
 
 | Docker với CPU | gpuctl với GPU | Cơ chế bên dưới |

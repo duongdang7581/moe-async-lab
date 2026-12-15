@@ -1,0 +1,1 @@
+services: {a: {image: x, gpu: {memory: 100GiB, isolation: hard}}, b: {image: y, gpu: {memory: 30GiB}}}

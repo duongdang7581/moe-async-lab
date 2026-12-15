@@ -169,7 +169,7 @@ def cmd_up(args, shell):
     if plan.needs_root():
         need_root(inv, "Tạo instance MIG và chạy daemon MPS")
     if not args.yes and not confirm("\nTiến hành?"):
-        print("Đã hủy.")
+        print("Đã hủy." + (" MIG đã bật; chạy `gpuctl down` để tắt lại." if state["mig_enabled_by_us"] else ""))
         return 1
     try:
         run_up(spec, plan, shell, store, state, log=print)

@@ -1,0 +1,55 @@
+name: Rich Test!
+x-gpuctl:
+  allow_degrade: true
+services:
+  api:
+    image: nginx:1.27
+    ports: ["8080:80", 9090]
+    cpus: 1.5
+    cpuset: "0-3"
+    mem_limit: 2g
+    user: "1000:1000"
+    working_dir: /srv
+    environment:
+      MODE: prod
+      EMPTY: ""
+      NOTHING:
+      RETRIES: 3
+    volumes:
+      - ./data:/data
+      - ../shared:/shared:ro
+      - cache:/cache
+      - /abs/path:/abs
+      - ~/models:/models
+      - ~:/home-root
+    command: ["nginx", "-g", "daemon off;"]
+  trainer:
+    image: pytorch:latest
+    command: python train.py --lr 3e-4 "quoted arg" 'single q' back\ slash "a \"b\" \c"
+    environment:
+      - CUDA_VISIBLE_DEVICES=0
+      - FOO=bar=baz
+      - JUSTKEY
+    gpu:
+      sm: 45%
+      memory: 20GiB
+      isolation: hard
+      device: 0
+    x-docker-args: ["--shm-size", "8g"]
+    restart: always
+    healthcheck: {test: x}
+  helper:
+    image: alpine
+    gpu: true
+  tiny:
+    image: alpine
+    gpu:
+      sm: 0.1
+      memory: 512MiB
+      isolation: none
+  pinned:
+    image: alpine
+    gpu: {sm: 50, memory: 4g, device: 1}
+  nogpu:
+    image: busybox
+    gpu: false
